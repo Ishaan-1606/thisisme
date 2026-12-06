@@ -132,6 +132,114 @@ function EYSkillGraph() {
   )
 }
 
+// EY Current Role skill graph component
+function EYCurrentSkillGraph() {
+  const nodes = [
+    { x: 50, y: 8, label: "Snowflake", size: 46 },
+    { x: 15, y: 20, label: "React 18", size: 42 },
+    { x: 85, y: 15, label: "Cortex AI", size: 40 },
+    { x: 30, y: 42, label: "Express", size: 36 },
+    { x: 70, y: 38, label: "Flask", size: 38 },
+    { x: 50, y: 55, label: "Python", size: 44 },
+    { x: 10, y: 60, label: "Vite", size: 32 },
+    { x: 90, y: 55, label: "SQL", size: 36 },
+    { x: 25, y: 75, label: "FastAPI", size: 38 },
+    { x: 75, y: 72, label: "Databricks", size: 40 },
+    { x: 50, y: 88, label: "Docker", size: 34 },
+    { x: 15, y: 92, label: "SPCS", size: 30 },
+  ]
+
+  const connections = [
+    [0, 1], [0, 2], [0, 4], [1, 3], [1, 6], [2, 4], [2, 7], [3, 5], [3, 6],
+    [4, 5], [4, 7], [5, 8], [5, 9], [5, 10], [7, 9], [8, 10], [8, 11], [9, 10]
+  ]
+
+  return (
+    <div className="w-full h-full relative">
+      <svg className="absolute inset-0 w-full h-full opacity-20">
+        <defs>
+          <pattern id="ey-current-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-gold" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#ey-current-grid)" />
+      </svg>
+
+      <svg className="absolute inset-0 w-full h-full">
+        {connections.map(([from, to], idx) => {
+          const fromNode = nodes[from]
+          const toNode = nodes[to]
+          return (
+            <motion.line
+              key={idx}
+              x1={`${fromNode.x}%`}
+              y1={`${fromNode.y}%`}
+              x2={`${toNode.x}%`}
+              y2={`${toNode.y}%`}
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="text-gold/40"
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: idx * 0.03 }}
+            />
+          )
+        })}
+      </svg>
+
+      {nodes.map((node, idx) => (
+        <motion.div
+          key={idx}
+          className="absolute flex items-center justify-center"
+          style={{
+            left: `${node.x}%`,
+            top: `${node.y}%`,
+            transform: 'translate(-50%, -50%)',
+          }}
+          initial={{ scale: 0, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.2 + idx * 0.04 }}
+        >
+          <div
+            className="absolute rounded-full bg-gold/10 animate-pulse"
+            style={{ width: node.size + 12, height: node.size + 12 }}
+          />
+          <div
+            className="relative rounded-full bg-gradient-to-br from-gold/50 to-gold/30 border border-gold/60 flex items-center justify-center shadow-lg shadow-gold/20"
+            style={{ width: node.size, height: node.size }}
+          >
+            <span className="text-[8px] font-bold text-charcoal dark:text-white text-center leading-tight">
+              {node.label}
+            </span>
+          </div>
+        </motion.div>
+      ))}
+
+      {[...Array(6)].map((_, i) => (
+        <motion.div
+          key={`ey-current-particle-${i}`}
+          className="absolute w-1.5 h-1.5 bg-gold/60 rounded-full"
+          style={{
+            left: `${15 + Math.random() * 70}%`,
+            top: `${15 + Math.random() * 70}%`,
+          }}
+          animate={{
+            y: [0, -15, 0],
+            opacity: [0.4, 0.8, 0.4],
+          }}
+          transition={{
+            duration: 2.5 + Math.random() * 1.5,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 // Samsung-specific skill graph component
 function SamsungSkillGraph() {
   const nodes = [
@@ -242,6 +350,35 @@ function SamsungSkillGraph() {
 }
 
 const experiences = [
+  {
+    company: "Ernst & Young Global Delivery Services",
+    role: "Data & AI Engineer",
+    location: "Chennai",
+    period: "Oct 2026 to Present",
+    duration: "Current",
+    LogoComponent: EYLogo,
+    GraphComponent: EYCurrentSkillGraph,
+    graphPosition: "right" as const,
+    highlights: [
+      {
+        title: "ProfitIQ Full-Stack Stabilisation",
+        description: "Drove end-to-end stabilisation of a Snowflake + Databricks profitability analytics platform — fixed gateway port mappings, cascading dropdown failures, SQL preview errors, and cache-collision bugs across 12 microservices and a React 18 SPA."
+      },
+      {
+        title: "Business Rule & Metrics Engine Overhaul",
+        description: "Rebuilt the Business Rule and Metrics Config pipelines: corrected SP-driven SQL generation (joins, column mapping, bound parameters), added safe edit/clone/versioning flows, and shipped a stale-while-revalidate dropdown cache — 52/52 integration tests passing."
+      },
+      {
+        title: "Cortex AI & NLP Pipeline Fixes",
+        description: "Patched Snowflake Cortex integrations — overrode a retired LLM model for semantic-model generation, fixed DATE/TIME serialisation crashes, removed hardcoded mock fallbacks from STTM and the chatbot, and wired real NLP answers end-to-end."
+      },
+      {
+        title: "Unified Component Library & DX",
+        description: "Replaced 74 native <select> elements across 13 files with a single portalled, searchable, keyboard-accessible Select component — eliminating clipping bugs, unifying light/dark theming, and cutting dead UI code."
+      }
+    ],
+    tech: ["React 18", "Snowflake Cortex", "FastAPI", "Flask", "Express", "Python", "SQL"]
+  },
   {
     company:"Ernst & Young Global Delivery Services",
     role: "Data & AI Intern",

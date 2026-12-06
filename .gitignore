@@ -17,3 +17,6 @@ out/
 
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
+
+# Private docs
+docs/
