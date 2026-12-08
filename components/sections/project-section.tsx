@@ -7,13 +7,23 @@ import { ExternalLink, Users, Sparkles, Brain, Heart, ChevronLeft, ChevronRight 
 import Link from "next/link"
 
 const projectImages = [
-  { src: "/images/project/screenshot-1.png", alt: "One More Light Onboarding" },
-  { src: "/images/project/screenshot-2.png", alt: "AI Chat Interface" },
-  { src: "/images/project/screenshot-3.png", alt: "Mood Analytics & 365-Day Heatmap" },
-  { src: "/images/project/screenshot-4.png", alt: "AI Generated Wellbeing Plans" },
-  { src: "/images/project/screenshot-5.png", alt: "Blog Creation Interface" },
-  { src: "/images/project/screenshot-6.png", alt: "Onboarding Flow Glimpse" },
-  { src: "/images/project/screenshot-7.png", alt: "Theme Customization" },
+  { src: "/images/project/dark/dark-1.png", alt: "Landing Page" },
+  { src: "/images/project/dark/dark-2.png", alt: "Privacy & Feedback" },
+  { src: "/images/project/dark/dark-3.png", alt: "Sign In & Welcome" },
+  { src: "/images/project/dark/dark-4.png", alt: "Onboarding: Meet Lumi" },
+  { src: "/images/project/dark/dark-5.png", alt: "Onboarding: About Your Days" },
+  { src: "/images/project/dark/dark-6.png", alt: "Onboarding: Stress & Recharge" },
+  { src: "/images/project/dark/dark-7.png", alt: "Onboarding: Communication Style" },
+  { src: "/images/project/dark/dark-8.png", alt: "Profile & Theme Settings" },
+  { src: "/images/project/dark/dark-9.png", alt: "Journal Dashboard" },
+  { src: "/images/project/dark/dark-10.png", alt: "Lumi AI Chat" },
+  { src: "/images/project/dark/dark-11.png", alt: "Growth Analytics & Heatmap" },
+  { src: "/images/project/dark/dark-12.png", alt: "AI Recovery Plans" },
+  { src: "/images/project/dark/dark-13.png", alt: "Kanban Board" },
+  { src: "/images/project/dark/dark-14.png", alt: "Breathing Exercises" },
+  { src: "/images/project/dark/dark-15.png", alt: "Gratitude Log" },
+  { src: "/images/project/dark/dark-16.png", alt: "Journal Entry Editor" },
+  { src: "/images/project/dark/dark-17.png", alt: "Account & Data Management" },
 ]
 
 const features = [
